@@ -1,0 +1,118 @@
+LIB_NAME  = einkgfx
+VERSION  ?= 0.0.0-DEV
+MAJOR     = $(word 1, $(subst ., ,$(VERSION)))
+
+SRC_DIR   = src
+TEST_DIR  = test
+BUILD_DIR = build
+PREFIX   ?= /usr/local
+
+CC       ?= gcc
+CFLAGS   ?= -Wall -Wextra -O2
+CFLAGS   += -fPIC -I$(SRC_DIR) -DVERSION='"$(VERSION)"'
+
+# Output library paths
+STATIC_LIB      = $(BUILD_DIR)/lib$(LIB_NAME).a
+SHARED_LIB_REAL = lib$(LIB_NAME).so.$(VERSION)
+SHARED_LIB_SO   = lib$(LIB_NAME).so.$(MAJOR)
+SHARED_LIB_LINK = lib$(LIB_NAME).so
+
+# NEW: Path for the generated pkg-config file
+PC_FILE         = $(BUILD_DIR)/$(LIB_NAME).pc
+
+# Gather source files (both top-level and subsystem nested files)
+SRCS = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/*/*.c)
+OBJS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/$(SRC_DIR)/%.o, $(SRCS))
+
+.PHONY: all clean install uninstall test
+
+# Default target builds libraries and generating the pkg-config file
+all: $(STATIC_LIB) $(BUILD_DIR)/$(SHARED_LIB_REAL) $(PC_FILE)
+
+# Build Static Library
+$(STATIC_LIB): $(OBJS)
+	@mkdir -p $(@D)
+	ar rcs $@ $^
+
+# Build Shared Library + Local Symlinks
+$(BUILD_DIR)/$(SHARED_LIB_REAL): $(OBJS)
+	@mkdir -p $(@D)
+	$(CC) -shared -Wl,-soname,$(SHARED_LIB_SO) -o $@ $^
+	ln -sf $(SHARED_LIB_REAL) $(BUILD_DIR)/$(SHARED_LIB_SO)
+	ln -sf $(SHARED_LIB_SO) $(BUILD_DIR)/$(SHARED_LIB_LINK)
+
+# NEW: Rule to dynamically generate the pkg-config (.pc) file
+# Single quotes and $$ are used to ensure literal strings like ${prefix} pass cleanly into the file
+$(PC_FILE):
+	@mkdir -p $(@D)
+	@echo "Generating $@..."
+	@echo 'prefix=$(PREFIX)' > $@
+	@echo 'exec_prefix=$${prefix}' >> $@
+	@echo 'libdir=$${exec_prefix}/lib' >> $@
+	@echo 'includedir=$${prefix}/include' >> $@
+	@echo '' >> $@
+	@echo 'Name: $(LIB_NAME)' >> $@
+	@echo 'Description: Umbrella E-Ink Graphics Library' >> $@
+	@echo 'Version: $(VERSION)' >> $@
+	@echo 'Libs: -L$${libdir} -l$(LIB_NAME)' >> $@
+	@echo 'Cflags: -I$${includedir}' >> $@
+
+# Pattern rule for object files
+$(BUILD_DIR)/$(SRC_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(BUILD_DIR)
+
+# --- On-Demand Testing Framework ---
+ifneq ($(filter test% run-%,$(MAKECMDGOALS)),)
+
+TEST_SRCS     = $(wildcard $(TEST_DIR)/*/*.c)
+TEST_RUNNERS  = $(addprefix run-, $(patsubst $(TEST_DIR)/%.c, %, $(TEST_SRCS)))
+
+.PHONY: $(TEST_RUNNERS)
+
+test: $(TEST_RUNNERS)
+
+.SECONDEXPANSION:
+test-%: $$(filter run-$$*/%, $$(TEST_RUNNERS))
+	@echo "✓ All tests for subsystem '$*' completed successfully."
+
+$(TEST_RUNNERS): run-%: $(BUILD_DIR)/$(TEST_DIR)/%
+	@echo "----------------------------------------"
+	@echo " Running test: $*"
+	@echo "----------------------------------------"
+	@$<
+
+$(BUILD_DIR)/$(TEST_DIR)/%: $(TEST_DIR)/%.c $(OBJS)
+	@mkdir -p $(@D)
+	@$(CC) $(CFLAGS) -I$(dir $<) $< $(OBJS) -o $@ $(LDFLAGS)
+
+endif
+
+# --- Installation & Uninstallation ---
+install: all
+	@echo "Installing library v$(VERSION) to $(PREFIX)..."
+	install -d $(PREFIX)/lib
+	install -d $(PREFIX)/include
+	install -d $(PREFIX)/lib/pkgconfig
+	
+	# Install binaries & create system-level symlinks
+	install -m 644 $(STATIC_LIB) $(PREFIX)/lib/
+	install -m 755 $(BUILD_DIR)/$(SHARED_LIB_REAL) $(PREFIX)/lib/
+	ln -sf $(SHARED_LIB_REAL) $(PREFIX)/lib/$(SHARED_LIB_SO)
+	ln -sf $(SHARED_LIB_SO) $(PREFIX)/lib/$(SHARED_LIB_LINK)
+	
+	# Expose master public header file
+	install -m 644 $(SRC_DIR)/$(LIB_NAME).h $(PREFIX)/include/
+	
+	# NEW: Install the pkg-config file
+	install -m 644 $(PC_FILE) $(PREFIX)/lib/pkgconfig/
+
+uninstall:
+	@echo "Removing library from $(PREFIX)..."
+	rm -f $(PREFIX)/lib/lib$(LIB_NAME).a
+	rm -f $(PREFIX)/lib/lib$(LIB_NAME).so*
+	rm -f $(PREFIX)/include/$(LIB_NAME).h
+	rm -f $(PREFIX)/lib/pkgconfig/$(LIB_NAME).pc
