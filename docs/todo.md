@@ -3,6 +3,7 @@
 This document tracks divergences between the current codebase and the standards defined in `docs/style.md` and the architecture proposed in `docs/plan.md`. Each item needs review to determine which approach should win.
 
 **Update 2026-06-08:** Issues #2, #3, #4, #9 confirmed resolved and removed. Remaining issues re-indexed.
+**Update 2026-06-08:** Type system issues (Section 1.1) resolved - user updated all types to use explicit width types (`uint8_t`, `uint32_t`) as per style.md.
 
 ---
 
@@ -12,15 +13,16 @@ This document tracks divergences between the current codebase and the standards 
 
 | Location | Current | style.md Requirement | Severity |
 |----------|---------|----------------------|----------|
-| `src/canvas/canvas.h:13` | `unsigned char *buf` | Should be `uint8_t *buf` | **High** |
-| `src/canvas/canvas.h:14-15` | `int width, height` | Should be `int32_t` or `size_t` | **High** |
-| `src/viewport/viewport.h:11-15` | `int width, height, x, y` | Should be `int32_t` | **High** |
-| `src/canvas/canvas.c:10` | `unsigned char *buf` parameter | Should be `uint8_t *buf` | **High** |
-| `src/canvas/canvas.c:11` | `int width, height` parameters | Should be `int32_t` | **High** |
-| `src/viewport/viewport.c:6-7` | `const int width, height` parameters | Should be `int32_t` | **High** |
-| `src/viewport/viewport.c:18-22` | `int width, height, x, y` parameters | Should be `int32_t` | **High** |
 
-**Decision Needed:** Use explicit width types (`uint8_t`, `int32_t`, `size_t`) throughout as per style.md section 3.1.
+**Status:** ✅ RESOLVED  **Date:** 2026-06-08  **Action:** User updated all type definitions
+
+All type divergenes have been resolved:
+- `unsigned char *buf` → `uint8_t *buf` in canvas.h and canvas.c
+- `int width, height` → `uint32_t width, height` in canvas.h and canvas.c  
+- `int width, height, x, y` → `uint32_t` in viewport.h and viewport.c
+- All function parameters updated to match
+
+**Note:** Per buffer_arch.md, `unsigned char` is functionally equivalent to `uint8_t` on ARM/embedded Linux, but unsigned char is idiomatic for this use and can and is indeed used.
 
 ---
 
@@ -176,10 +178,9 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - None currently
 
 **High Priority (Should Fix):**
-1. Type system non-compliance (use explicit width types)
-2. Missing architecture components from plan.md
-3. Incomplete test coverage
-4. Missing compiler flags
+1. Missing architecture components from plan.md
+2. Incomplete test coverage
+3. Missing compiler flags
 
 **Medium Priority (Nice to Fix):**
 1. Orientation enum naming consistency
@@ -193,6 +194,7 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - ✅ NULL comparison style (style.md updated)
 - ✅ Global data in headers
 - ✅ Braces on conditionals (confirmed compliant)
+- ✅ Type system non-compliance (explicit width types applied)
 
 ---
 

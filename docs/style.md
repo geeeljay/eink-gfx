@@ -62,17 +62,17 @@ Embedded Linux environments span various architectures (ARM32, ARM64, x86_64). R
 
 ### 3.1 Explicit Width Types
 
-Always include `<stdint.h>` and `<stdbool.h>`. Never use raw `int`, `short`, or `char` for numerical data.
+Always include `<stdint.h>` and `<stdbool.h>`. Never use raw `int`, `short`, or `char` for numerical data where the exact bit width matters.
 
 * Use `size_t` for array indexing, loop counters, and memory sizes.
 * Use `ssize_t` for functions that return a size or a negative error code (common in Linux system calls).
 
-| Intent | Type to Use | Avoid |
-| --- | --- | --- |
-| 8-bit unsigned integer / Raw byte | `uint8_t` | `unsigned char` |
-| 32-bit signed integer | `int32_t` | `int` / `long` |
-| Status flags | `bool` | `int` (0 or 1) |
-| Buffer length / Memory sizing | `size_t` | `unsigned int` |
+| Intent | Type to Use | Avoid | Notes |
+| --- | --- | --- | --- |
+| 8-bit unsigned integer / Raw byte | `uint8_t` | `unsigned char` | On ARM/embedded Linux, `uint8_t` is typically `#define`d as `unsigned char`; both are equivalent. `unsigned char` is acceptable for raw memory buffers where strict aliasing compliance is needed. |
+| 32-bit signed integer | `int32_t` | `int` / `long` | `int` size varies across architectures |
+| Status flags | `bool` | `int` (0 or 1) | |
+| Buffer length / Memory sizing | `size_t` | `unsigned int` | |
 
 ### 3.2 Initialization
 

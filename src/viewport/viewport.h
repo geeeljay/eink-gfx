@@ -9,14 +9,14 @@ typedef enum {
 } ViewportOrientation;
 
 typedef struct {
-    int width;
-    int height;
-    int x;
-    int y;
+    uint32_t width;
+    uint32_t height;
+    uint32_t x;
+    uint32_t y;
     ViewportOrientation orientation;
 } Viewport;
 
-Viewport* viewport_create(int width, int height, int x, int y);
+Viewport* viewport_create(uint32_t width, uint32_t height, uint32_t x, uint32_t y);
 char* viewport_orientation_to_str(ViewportOrientation o);
 void viewport_destroy(Viewport **v);
 

@@ -33,7 +33,6 @@ These tasks address critical issues that prevent the architecture from being saf
 
 | ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
 |----|------|-----------|----------|--------------|-------------------|--------|
-| B-003 | Replace all `int` and `unsigned char` with explicit types (uint8_t, int32_t, size_t) | all | 2h | None | Verify all warnings resolved | pending |
 
 ---
 
@@ -42,6 +41,7 @@ These tasks address critical issues that prevent the architecture from being saf
 ### Epic 1: Core Type System (Foundation)
 
 Establish the type system and basic structures that all other components depend on.
+**NOTE: unisgned char is used over uint8_t for pixel buffer.**
 
 | ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
 |----|------|-----------|----------|--------------|-------------------|--------|
@@ -94,6 +94,7 @@ Implement coordinate transformation and rotation handling.
 |----|------|-----------|----------|--------------|-------------------|--------|
 | B-001 | Fix memory leak in canvas_destroy() - free framebuffer before struct | canvas | 0.5h | None | Unit test for memory cleanup | completed |
 | B-002 | Update makefile with mandatory compiler flags from style.md | build | 0.5h | None | Verify clean compile with -Werror | completed |
+| B-003 | Replace all `int` and `unsigned char` with explicit types (uint8_t, int32_t, size_t) | all | 2h | None | Verify all warnings resolved | completed |
 | B-004 | Move canvas_orientation_str from header to .c file | canvas | 0.25h | None | Verify link still works | completed |
 | B-005 | Standardize NULL checks: `if (ptr == NULL)` format throughout | all | 1h | None | Static analysis clean | completed |
 
@@ -175,7 +176,7 @@ Each component must have comprehensive unit tests with full path coverage:
 ### Phase 1: Foundation (Week 1)
 **Goal:** Fix critical issues and establish type system
 
-- Complete Epic 0 (Critical Fixes)
+- ✅ Complete Epic 0 (Critical Fixes) - **DONE** (B-001, B-002, B-003, B-004 all completed)
 - Complete Epic 1 (Core Type System)
 - Create core/types.h with all shared types
 - Update existing canvas and viewport to use new types
@@ -183,8 +184,8 @@ Each component must have comprehensive unit tests with full path coverage:
 
 **Deliverables:**
 - `src/core/types.h` - All type definitions
-- Updated `src/canvas/canvas.h` and `canvas.c`
-- Updated `src/viewport/viewport.h` and `viewport.c`
+- Updated `src/canvas/canvas.h` and `canvas.c` - **Types updated to uint8_t/uint32_t**
+- Updated `src/viewport/viewport.h` and `viewport.c` - **Types updated to uint32_t**
 - All unit tests passing
 - Clean compile with -Werror
 

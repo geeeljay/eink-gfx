@@ -12,8 +12,8 @@ static const char* canvas_orientation_str[] = {
 void canvas_init(
     Canvas *c,
     unsigned char *buf,
-    int width,
-    int height
+    uint32_t width,
+    uint32_t height
 ) {
 
     if (NULL == c) {
@@ -36,8 +36,8 @@ void canvas_init(
 
 }
 unsigned char* framebuf_create(
-    int width,
-    int height
+    uint32_t width,
+    uint32_t height
 ) {
 
     unsigned char* framebuf
@@ -49,7 +49,7 @@ unsigned char* framebuf_create(
 
 }
 
-Canvas* canvas_create(int width, int height) {
+Canvas* canvas_create(uint32_t width, uint32_t height) {
 
     if (0 >= width || 0 >= height) {
         return NULL;
@@ -95,9 +95,9 @@ void canvas_clear(Canvas *c, unsigned char color) {
     c->dirty = false;
 }
 
-void canvas_set_pixel(Canvas *c, Viewport *v, int x, int y, unsigned char value) {
-    int tx = x;
-    int ty = y;
+void canvas_set_pixel(Canvas *c, Viewport *v, uint32_t x, uint32_t y, unsigned char value) {
+    uint32_t tx = x;
+    uint32_t ty = y;
 
     // Handle Viewport Hardware Rotation natively at the pixel boundary
     if (v->orientation == VIEWPORT_LANDSCAPE) {
@@ -110,7 +110,7 @@ void canvas_set_pixel(Canvas *c, Viewport *v, int x, int y, unsigned char value)
     ty += v->y;
 
     // Hard boundary clipping safety checks
-    if (tx >= 0 && tx < c->width && ty >= 0 && ty < c->height) {
+    if (tx < c->width && ty < c->height) {
         c->buf[ty * c->width + tx] = value;
     }
 }

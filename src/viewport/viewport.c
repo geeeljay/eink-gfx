@@ -3,8 +3,8 @@
 
 //Private
 static ViewportOrientation compute_viewport_orientation(
-      const int width
-    , const int height
+      const uint32_t width
+    , const uint32_t height
 ) {
 
     if (width > height) {
@@ -16,10 +16,10 @@ static ViewportOrientation compute_viewport_orientation(
 }
 
 Viewport* viewport_create(
-      int width
-    , int height
-    , int x
-    , int y
+      uint32_t width
+    , uint32_t height
+    , uint32_t x
+    , uint32_t y
 ) {
 
     Viewport *self
