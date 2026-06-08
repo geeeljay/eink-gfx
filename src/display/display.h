@@ -1,7 +1,7 @@
+#include <stdbool.h>
+
 #ifndef DISPLAY_H
 #define DISPLAY_H
-
-#include <stdbool.h>
 
 // Display error codes
 typedef enum {

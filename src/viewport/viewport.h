@@ -1,7 +1,7 @@
+#include <stdint.h>
+
 #ifndef VIEWPORT_H
 #define VIEWPORT_H
-
-#include <stdint.h>
 
 typedef enum {
     VIEWPORT_LANDSCAPE,

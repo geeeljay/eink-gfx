@@ -1,9 +1,9 @@
-#ifndef CANVAS_H
-#define CANVAS_H
-
 #include <stdint.h>
 #include <stdbool.h>
 #include "viewport/viewport.h"
+
+#ifndef CANVAS_H
+#define CANVAS_H
 
 typedef enum {
     CANVAS_LANDSCAPE,

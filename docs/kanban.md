@@ -33,11 +33,7 @@ These tasks address critical issues that prevent the architecture from being saf
 
 | ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
 |----|------|-----------|----------|--------------|-------------------|--------|
-| B-001 | Fix memory leak in canvas_destroy() - free framebuffer before struct | canvas | 0.5h | None | Unit test for memory cleanup | pending |
-| B-002 | Update makefile with mandatory compiler flags from style.md | build | 0.5h | None | Verify clean compile with -Werror | pending |
 | B-003 | Replace all `int` and `unsigned char` with explicit types (uint8_t, int32_t, size_t) | all | 2h | None | Verify all warnings resolved | pending |
-| B-004 | Move canvas_orientation_str from header to .c file | canvas | 0.25h | None | Verify link still works | pending |
-| B-005 | Standardize NULL checks: `if (ptr == NULL)` format throughout | all | 1h | None | Static analysis clean | pending |
 
 ---
 
@@ -92,7 +88,14 @@ Implement coordinate transformation and rotation handling.
 
 ## ✅ Done
 
-*(None currently - tracking starts after implementation begins)*
+### Epic 0: Critical Fixes (Completed)
+
+| ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
+|----|------|-----------|----------|--------------|-------------------|--------|
+| B-001 | Fix memory leak in canvas_destroy() - free framebuffer before struct | canvas | 0.5h | None | Unit test for memory cleanup | completed |
+| B-002 | Update makefile with mandatory compiler flags from style.md | build | 0.5h | None | Verify clean compile with -Werror | completed |
+| B-004 | Move canvas_orientation_str from header to .c file | canvas | 0.25h | None | Verify link still works | completed |
+| B-005 | Standardize NULL checks: `if (ptr == NULL)` format throughout | all | 1h | None | Static analysis clean | completed |
 
 ---
 
