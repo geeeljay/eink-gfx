@@ -1,6 +1,5 @@
-#include <stdio.h>
-#include <string.h>
 #include "viewport/viewport.h"
+#include "harness.h"
 
 int main(void);
 int test_viewport_create(void);
@@ -17,11 +16,11 @@ int test_viewport_create() {
         = viewport_create(w,h,x,y);
 
     if (NULL == v) {
-        printf("FAIL: viewport not created.\n");
+        print_fail("FAIL: viewport not created.");
         return 1;
     }
 
-    printf("PASS: viewport created.\n");
+    print_pass("PASS: viewport created.");
 
     viewport_destroy(&v);
     return 0;
@@ -40,11 +39,11 @@ int test_viewport_destroy() {
     viewport_destroy(&v);
 
     if (NULL != v) {
-        printf("FAIL: viewport not destroyed.\n");
+        print_fail("FAIL: viewport not destroyed.");
         return 1;
     }
 
-    printf("PASS: viewport destroyed.\n");
+    print_pass("PASS: viewport destroyed.");
 
     return 0;
 }

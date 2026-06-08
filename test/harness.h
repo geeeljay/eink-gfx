@@ -1,3 +1,6 @@
+#include <stdio.h>
+#include <string.h>
+
 #ifndef TEST_HARNESS_H
 #define TEST_HARNESS_H
 
@@ -7,7 +10,8 @@
 #define YELLOW  "\033[33m"
 #define BLUE    "\033[34m"
 
-static void print_pass(const char* msg);
-static void print_fail(const char* msg);
+/* Variadic print functions - use like printf but with colored prefix */
+void print_pass(const char* fmt, ...) __attribute__((format(printf, 1, 2)));
+void print_fail(const char* fmt, ...) __attribute__((format(printf, 1, 2)));
 
 #endif //TEST_HARNESS_H

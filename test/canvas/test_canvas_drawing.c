@@ -1,25 +1,7 @@
-#include <stdio.h>
-#include <string.h>
 #include "canvas/canvas.h"
 #include "viewport/viewport.h"
 #include "harness.h"
 
-// // ANSI color codes
-// #define RESET   "\033[0m"
-// #define GREEN   "\033[32m"
-// #define RED     "\033[31m"
-// #define YELLOW  "\033[33m"
-// #define BLUE    "\033[34m"
-//
-// static void print_pass(const char* msg);
-// static void print_pass(const char* msg){
-//     printf("%s%s%s\n", GREEN, msg, RESET);
-// }
-//
-// static void print_fail(const char* msg);
-// static void print_fail(const char* msg){
-//     printf("%s%s%s\n", RED, msg, RESET);
-// }
 int main(void);
 void create_test_harness(void);
 void destroy_test_harness(void);

@@ -1,6 +1,5 @@
-#include <stdio.h>
-#include <string.h>
 #include "canvas/canvas.h"
+#include "harness.h"
 
 int main(void);
 int test_canvas_create(void);
@@ -17,11 +16,11 @@ int test_canvas_create() {
         = canvas_create(w,h);
 
     if (NULL == c) {
-        printf("FAIL: canvas not created.\n");
+        print_fail("FAIL: canvas not created.");
         return 1;
     }
 
-    printf("PASS: canvas created.\n");
+    print_pass("PASS: canvas created.");
 
     canvas_destroy(&c);
     return 0;
@@ -37,11 +36,11 @@ int test_canvas_0_width() {
 
     if (NULL == c) {
         canvas_destroy(&c);
-        printf("PASS: canvas not created with 0 width.\n");
+        print_pass("PASS: canvas not created with 0 width.");
         return 0;
     }
 
-    printf("FAIL: canvas created with 0 width.\n");
+    print_fail("FAIL: canvas created with 0 width.");
 
     canvas_destroy(&c);
     return 0;
@@ -58,11 +57,11 @@ int test_canvas_0_height() {
 
     if (NULL == c) {
         canvas_destroy(&c);
-        printf("PASS: canvas not created with 0 height.\n");
+        print_pass("PASS: canvas not created with 0 height.");
         return 0;
     }
 
-    printf("FAIL: canvas created with 0 height.\n");
+    print_fail("FAIL: canvas created with 0 height.");
 
     canvas_destroy(&c);
     return 0;
@@ -80,11 +79,11 @@ int test_canvas_destroy() {
     canvas_destroy(&c);
 
     if (NULL != c) {
-        printf("FAIL: canvas not destroyed.\n");
+        print_fail("FAIL: canvas not destroyed.");
         return 1;
     }
 
-    printf("PASS: canvas destroyed.\n");
+    print_pass("PASS: canvas destroyed.");
 
     return 0;
 }

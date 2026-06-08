@@ -1,10 +1,21 @@
 #include "harness.h"
+#include <stdarg.h>
 
-static void print_pass(const char* msg){
-    printf("%s%s%s\n", GREEN, msg, RESET);
+void print_pass(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    printf("%s", GREEN);
+    vprintf(fmt, args);
+    printf("%s\n", RESET);
+    va_end(args);
 }
 
-static void print_fail(const char* msg){
-    printf("%s%s%s\n", RED, msg, RESET);
+void print_fail(const char* fmt, ...) {
+    va_list args;
+    va_start(args, fmt);
+    printf("%s", RED);
+    vprintf(fmt, args);
+    printf("%s\n", RESET);
+    va_end(args);
 }
 

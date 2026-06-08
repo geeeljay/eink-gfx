@@ -69,8 +69,11 @@ clean:
 # --- On-Demand Testing Framework ---
 ifneq ($(filter test% run-%,$(MAKECMDGOALS)),)
 
-TEST_SRCS     = $(wildcard $(TEST_DIR)/*/*.c)
-TEST_RUNNERS  = $(addprefix run-, $(patsubst $(TEST_DIR)/%.c, %, $(TEST_SRCS)))
+# Gather all test source files (subdirectories and top-level)
+TEST_SRCS     = $(wildcard $(TEST_DIR)/*.c) $(wildcard $(TEST_DIR)/*/*.c)
+HARNESS_SRCS  = $(wildcard $(TEST_DIR)/harness.c)
+HARNESS_OBJ   = $(patsubst $(TEST_DIR)/%.c, $(BUILD_DIR)/$(TEST_DIR)/%.o, $(HARNESS_SRCS))
+TEST_RUNNERS  = $(addprefix run-, $(patsubst $(TEST_DIR)/%.c, %, $(filter-out $(HARNESS_SRCS), $(TEST_SRCS))))
 
 .PHONY: $(TEST_RUNNERS)
 
@@ -86,9 +89,17 @@ $(TEST_RUNNERS): run-%: $(BUILD_DIR)/$(TEST_DIR)/%
 	@echo "----------------------------------------"
 	@$<
 
-$(BUILD_DIR)/$(TEST_DIR)/%: $(TEST_DIR)/%.c $(OBJS)
+# Compile harness separately (without -Werror to avoid unused-function warnings)
+HARNESS_CFLAGS = $(filter-out -Werror,$(CFLAGS))
+
+$(BUILD_DIR)/$(TEST_DIR)/harness.o: $(TEST_DIR)/harness.c
 	@mkdir -p $(@D)
-	@$(CC) $(CFLAGS) -I$(dir $<) -I$(TEST_DIR)/ $< $(OBJS) -o $@ $(LDFLAGS)
+	$(CC) $(HARNESS_CFLAGS) -I$(TEST_DIR) -c $< -o $@
+
+# Compile test files with harness support
+$(BUILD_DIR)/$(TEST_DIR)/%: $(TEST_DIR)/%.c $(OBJS) $(HARNESS_OBJ)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -I$(dir $<) -I$(TEST_DIR) $< $(OBJS) $(HARNESS_OBJ) -o $@ $(LDFLAGS)
 
 endif
 

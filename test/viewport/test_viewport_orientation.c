@@ -1,6 +1,5 @@
-#include <stdio.h>
-#include <string.h>
 #include "viewport/viewport.h"
+#include "harness.h"
 
 int main(void);
 int test_viewport_orientation_portrait(void);
@@ -19,18 +18,18 @@ int test_viewport_orientation_portrait() {
         = viewport_create(w,h,x,y);
 
     if (VIEWPORT_PORTRAIT != v->orientation) {
-        printf("FAIL: viewport orientation not portrait.\n");
+        print_fail("FAIL: viewport orientation not portrait.");
         return 1;
     }
 
     if (VIEWPORT_LANDSCAPE == v->orientation) {
-        printf("FAIL: viewport orientation not portrait.\n");
+        print_fail("FAIL: viewport orientation not portrait.");
         return 1;
     }
 
     viewport_destroy(&v);
 
-    printf("PASS: viewport orientation portrait.\n");
+    print_pass("PASS: viewport orientation portrait.");
 
     return 0;
 }
@@ -46,18 +45,18 @@ int test_viewport_orientation_landscape() {
         = viewport_create(w,h,x,y);
 
     if (VIEWPORT_LANDSCAPE != v->orientation) {
-        printf("FAIL: viewport orientation not landscape.\n");
+        print_fail("FAIL: viewport orientation not landscape.");
         return 1;
     }
 
     if (VIEWPORT_PORTRAIT == v->orientation) {
-        printf("FAIL: viewport orientation not landscape.\n");
+        print_fail("FAIL: viewport orientation not landscape.");
         return 1;
     }
 
     viewport_destroy(&v);
 
-    printf("PASS: viewport orientation landscape.\n");
+    print_pass("PASS: viewport orientation landscape.");
 
     return 0;
 }
@@ -76,13 +75,13 @@ int test_viewport_orientation_landscape_str() {
         = viewport_orientation_to_str(v->orientation);
 
     if (strcmp(orientation_str, "landscape") != 0) {
-        printf("FAIL: viewport orientation string %s not 'landscape'.\n", orientation_str);
+        print_fail("FAIL: viewport orientation string %s not 'landscape'.", orientation_str);
         return 1;
     }
 
     viewport_destroy(&v);
 
-    printf("PASS: viewport orientation string landscape.\n");
+    print_pass("PASS: viewport orientation string landscape.");
 
     return 0;
 }
@@ -101,13 +100,13 @@ int test_viewport_orientation_portrait_str() {
         = viewport_orientation_to_str(v->orientation);
 
     if (strcmp(orientation_str, "portrait") != 0) {
-        printf("FAIL: viewport orientation string %s not 'portrait'.\n", orientation_str);
+        print_fail("FAIL: viewport orientation string %s not 'portrait'.", orientation_str);
         return 1;
     }
 
     viewport_destroy(&v);
 
-    printf("PASS: viewport orientation string portrait.\n");
+    print_pass("PASS: viewport orientation string portrait.");
 
     return 0;
 }
