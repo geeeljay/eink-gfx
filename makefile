@@ -9,6 +9,7 @@ PREFIX   ?= /usr/local
 
 CC       ?= gcc
 CFLAGS   ?= -Wall -Wextra -O2
+CFLAGS   += -Werror -Wstrict-prototypes -Wshadow -Wpointer-arith -fstack-protector-strong
 CFLAGS   += -fPIC -I$(SRC_DIR) -DVERSION='"$(VERSION)"'
 
 # Output library paths
@@ -87,7 +88,7 @@ $(TEST_RUNNERS): run-%: $(BUILD_DIR)/$(TEST_DIR)/%
 
 $(BUILD_DIR)/$(TEST_DIR)/%: $(TEST_DIR)/%.c $(OBJS)
 	@mkdir -p $(@D)
-	@$(CC) $(CFLAGS) -I$(dir $<) $< $(OBJS) -o $@ $(LDFLAGS)
+	@$(CC) $(CFLAGS) -I$(dir $<) -I$(TEST_DIR)/ $< $(OBJS) -o $@ $(LDFLAGS)
 
 endif
 

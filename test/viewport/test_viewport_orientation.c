@@ -1,9 +1,12 @@
-// Basic Canvas Abstraction Tests
-// Tests: canvas initialization, pixel setting, text drawing, clearing
-
-#include "viewport/viewport.h"
 #include <stdio.h>
 #include <string.h>
+#include "viewport/viewport.h"
+
+int main(void);
+int test_viewport_orientation_portrait(void);
+int test_viewport_orientation_landscape(void);
+int test_viewport_orientation_landscape_str(void);
+int test_viewport_orientation_portrait_str(void);
 
 int test_viewport_orientation_portrait() {
 
@@ -110,7 +113,7 @@ int test_viewport_orientation_portrait_str() {
 }
 
 int main() {
-    printf("=== Running Viewport Lifecycle Tests ===\n\n");
+    printf("=== Running Viewport Oreintation Tests ===\n\n");
 
     int failed = 0;
     failed += test_viewport_orientation_portrait();
@@ -125,3 +128,4 @@ int main() {
 
     return failed == 0 ? 0 : 1;
 }
+

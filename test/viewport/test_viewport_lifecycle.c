@@ -1,9 +1,10 @@
-// Basic Canvas Abstraction Tests
-// Tests: canvas initialization, pixel setting, text drawing, clearing
-
-#include "viewport/viewport.h"
 #include <stdio.h>
 #include <string.h>
+#include "viewport/viewport.h"
+
+int main(void);
+int test_viewport_create(void);
+int test_viewport_destroy(void);
 
 int test_viewport_create() {
 
@@ -62,3 +63,4 @@ int main() {
 
     return failed == 0 ? 0 : 1;
 }
+

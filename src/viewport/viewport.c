@@ -2,7 +2,7 @@
 #include "viewport/viewport.h"
 
 //Private
-static const ViewportOrientation compute_viewport_orientation(
+static ViewportOrientation compute_viewport_orientation(
       const int width
     , const int height
 ) {
@@ -41,7 +41,7 @@ Viewport* viewport_create(
 }
 
 char* viewport_orientation_to_str(ViewportOrientation o) {
-    const char* viewport_orientation_str[] = {
+    char* viewport_orientation_str[] = {
         "landscape",
         "portrait"
     };

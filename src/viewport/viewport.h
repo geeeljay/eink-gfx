@@ -21,3 +21,4 @@ char* viewport_orientation_to_str(ViewportOrientation o);
 void viewport_destroy(Viewport **v);
 
 #endif //VIEWPORT_H
+
