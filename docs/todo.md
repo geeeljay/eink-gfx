@@ -35,16 +35,16 @@ The current implementation has partial pipeline architecture from plan.md:
 | Component | plan.md Requirement | Current Status | Severity |
 |-----------|---------------------|----------------|----------|
 | **Static Data Source** | Pointers to raw, un-allocated event data strings | Not implemented | **High** |
-| **UIScreen Context** | Linear structural layout and positioning pass | **Types defined in src/core/types.h** - UIElement and UIScreen structs created | **Medium** |
+| **UIScreen Context** | Linear structural layout and positioning pass | **Fully implemented in src/ui/** - UIElement, UIScreen structs, calculate_screen_layout(), render_screen() | **Low** |
 | **Viewport Camera** | Transforms coordinates, handles native rotation | **Implemented** with orientation getters/setters, coordinate transformation in draw_pixel() | **Low** |
 | **Canvas VRAM** | Flat, fixed-size physical pixel layout in RAM | **Implemented in canvas.c** with unsigned char* buffer, draw_pixel(), draw_rect(), draw_rect_outline(), draw_mock_string() | **Low** |
-| **UIElement** | Polymorphic element with DrawFunc | **Implemented in src/core/types.h** with DrawFunc typedef | **Low** |
-| **Layout Engine** | Pass 1: Structural geometry calculation | Not implemented | **High** |
-| **Rendering Pipeline** | Pass 2: Visibility culling and drawing | Not implemented | **High** |
-| **Scroll Controller** | `ui_screen_scroll()` with clamping | Not implemented | **Medium** |
-| **Factory Functions** | `ui_factory_create_title/pill/text()` | Not implemented | **Medium** |
+| **UIElement** | Polymorphic element with DrawFunc | **Fully implemented in src/ui/** - draw_title_element(), draw_pill_element(), draw_text_element() | **Low** |
+| **Layout Engine** | Pass 1: Structural geometry calculation | **Implemented in src/ui/ui_screen.c** - calculate_screen_layout() | **Low** |
+| **Rendering Pipeline** | Pass 2: Visibility culling and drawing | **Implemented in src/ui/ui_screen.c** - render_screen() with visibility culling | **Low** |
+| **Scroll Controller** | `ui_screen_scroll()` with clamping | **Implemented in src/ui/ui_screen.c** with clamping to [0, total_y] | **Low** |
+| **Factory Functions** | `ui_factory_create_title/pill/text()` | **Implemented in src/ui/ui_factory.c** - all three factory functions plus ui_factory_add_element() | **Low** |
 
-**Status:** Epic 1 (Core Type System), Epic 2 (Low-Level Graphics Primitives), and Epic 3 (Viewport Camera) are complete. Remaining components (Layout Engine, Rendering Pipeline, etc.) are part of Epic 4 (UI System) per kanban.md.
+**Status:** Epic 1 (Core Type System), Epic 2 (Low-Level Graphics Primitives), Epic 3 (Viewport Camera), and Epic 4 (UI System) are all complete.
 
 ---
 
@@ -196,6 +196,7 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - ✅ Epic 1: Core Type System (UIElement, UIScreen, DrawFunc, constants)
 - ✅ Epic 2: Low-Level Graphics Primitives (draw_pixel, draw_rect, draw_rect_outline, draw_mock_string, boundary clipping)
 - ✅ Epic 3: Viewport Camera (coordinate transformation, rotation handling, boundary clipping, orientation getters/setters)
+- ✅ Epic 4: UI System (draw_title_element, draw_pill_element, draw_text_element, calculate_screen_layout, render_screen, ui_screen_scroll, factory functions)
 
 ---
 
