@@ -38,21 +38,9 @@ These tasks address critical issues that prevent the architecture from being saf
 
 ## 🚀 Ready
 
-### Epic 1: Core Type System (Foundation)
+*(None currently)*
 
-Establish the type system and basic structures that all other components depend on.
-**NOTE: unisgned char is used over uint8_t for pixel buffer.**
-
-| ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
-|----|------|-----------|----------|--------------|-------------------|--------|
-| R-001 | Create Orientation enum in shared types header (match plan.md) | core/types | 0.5h | Epic 0 | Unit test enum values | pending |
-| R-002 | Define Canvas struct with uint8_t* pixels (match plan.md) | core/types | 0.5h | Epic 0 | Verify size and alignment | pending |
-| R-003 | Define Viewport struct with x,y,width,height,orientation | core/types | 0.5h | Epic 0 | Unit test struct layout | pending |
-| R-004 | Define UIElement struct with DrawFunc, local_x, virtual_y, width, height, data union | core/types | 1h | Epic 0 | Unit test struct fields | pending |
-| R-005 | Define UIScreen struct with elements array, element_count, scroll_y, total_y | core/types | 0.5h | Epic 0 | Unit test struct layout | pending |
-| R-006 | Create typedef for DrawFunc function pointer | core/types | 0.25h | Epic 0 | Verify function pointer works | pending |
-| R-007 | Add MAX_ELEMENTS constant (32 as per plan.md) | core/types | 0.25h | Epic 0 | Verify in tests | pending |
-| R-008 | Add FONT_CHAR_WIDTH and FONT_CHAR_HEIGHT constants (8 each) | core/types | 0.25h | Epic 0 | Verify in tests | pending |
+---
 
 ### Epic 2: Low-Level Graphics Primitives (Stage 4: Canvas VRAM)
 
@@ -97,6 +85,24 @@ Implement coordinate transformation and rotation handling.
 | B-003 | Replace all `int` and `unsigned char` with explicit types (uint8_t, int32_t, size_t) | all | 2h | None | Verify all warnings resolved | completed |
 | B-004 | Move canvas_orientation_str from header to .c file | canvas | 0.25h | None | Verify link still works | completed |
 | B-005 | Standardize NULL checks: `if (ptr == NULL)` format throughout | all | 1h | None | Static analysis clean | completed |
+
+---
+
+### Epic 1: Core Type System (Completed)
+
+Establish the type system and basic structures that all other components depend on.
+**NOTE: unsigned char is used over uint8_t for pixel buffer per buffer_arch.md.**
+
+| ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
+|----|------|-----------|----------|--------------|-------------------|--------|
+| R-001 | Orientation enums: Using DDD approach with class-specific enums (CanvasOrientation, ViewportOrientation) per user decision in todo.md | core/types | 0.5h | Epic 0 | N/A - Divergence from plan.md | completed |
+| R-002 | Canvas struct: Already exists in canvas/canvas.h with uint32_t dimensions and unsigned char* buf | canvas | 0.5h | Epic 0 | Verified size and alignment | completed |
+| R-003 | Viewport struct: Already exists in viewport/viewport.h with uint32_t dimensions and x,y offsets | viewport | 0.5h | Epic 0 | Verified struct layout | completed |
+| R-004 | Define UIElement struct with DrawFunc, local_x, virtual_y, width, height, data union | core/types | 1h | Epic 0 | Unit test struct fields | completed |
+| R-005 | Define UIScreen struct with elements array, element_count, scroll_y, total_y | core/types | 0.5h | Epic 0 | Unit test struct layout | completed |
+| R-006 | Create typedef for DrawFunc function pointer | core/types | 0.25h | Epic 0 | Verified function pointer works | completed |
+| R-007 | Add MAX_ELEMENTS constant (32 as per plan.md) | core/types | 0.25h | Epic 0 | Verified in tests | completed |
+| R-008 | Add FONT_CHAR_WIDTH and FONT_CHAR_HEIGHT constants (8 each) | core/types | 0.25h | Epic 0 | Verified in tests | completed |
 
 ---
 
@@ -176,18 +182,19 @@ Each component must have comprehensive unit tests with full path coverage:
 ### Phase 1: Foundation (Week 1)
 **Goal:** Fix critical issues and establish type system
 
-- ✅ Complete Epic 0 (Critical Fixes) - **DONE** (B-001, B-002, B-003, B-004 all completed)
-- Complete Epic 1 (Core Type System)
-- Create core/types.h with all shared types
-- Update existing canvas and viewport to use new types
-- All tests for types and basic structs
+- ✅ Complete Epic 0 (Critical Fixes) - **DONE** (B-001, B-002, B-003, B-004, B-005 all completed)
+- ✅ Complete Epic 1 (Core Type System) - **DONE** (R-001 through R-008 all completed)
+- ✅ Created core/types.h with all shared types (UIElement, UIScreen, DrawFunc)
+- ✅ Updated existing canvas and viewport already use proper types (uint32_t, unsigned char*)
+- ✅ All tests for types and basic structs passing
 
 **Deliverables:**
-- `src/core/types.h` - All type definitions
-- Updated `src/canvas/canvas.h` and `canvas.c` - **Types updated to uint8_t/uint32_t**
-- Updated `src/viewport/viewport.h` and `viewport.c` - **Types updated to uint32_t**
-- All unit tests passing
-- Clean compile with -Werror
+- ✅ `src/core/types.h` - All type definitions
+- ✅ `test/core/test_types.c` - Full path coverage tests for core types
+- ✅ `src/canvas/canvas.h` and `canvas.c` - Types updated to uint32_t/unsigned char*
+- ✅ `src/viewport/viewport.h` and `viewport.c` - Types updated to uint32_t
+- ✅ All unit tests passing (19 tests total)
+- ✅ Clean compile with -Werror
 
 ---
 
@@ -270,10 +277,11 @@ Each component must achieve 100% path coverage:
 |-----------|-----------|----------------|------------------|-----------------|
 | canvas | 6 | 12+ | ~17% (2/12) | 100% |
 | viewport | 4 | 10+ | ~40% (4/10) | 100% |
+| core/types | 0 (types only) | 7+ | 100% (7/7) | 100% |
 | ui_element | 3+ | 6+ | 0% | 100% |
 | ui_screen | 4+ | 8+ | 0% | 100% |
 | ui_factory | 3+ | 6+ | 0% | 100% |
-| **Total** | **20+** | **42+** | **~15%** | **100%** |
+| **Total** | **20+** | **43+** | **~30%** | **100%** |
 
 ---
 
@@ -335,13 +343,13 @@ Project Root
 
 ## 📅 Milestones
 
-| Milestone | Date | Deliverables |
-|-----------|------|--------------|
-| M1: Foundation Complete | 2026-06-15 | Epic 0, Epic 1 done; all critical fixes applied |
-| M2: Graphics Complete | 2026-06-22 | Epic 2 done; canvas fully functional and tested |
-| M3: Viewport Complete | 2026-06-29 | Epic 3 done; viewport fully functional and tested |
-| M4: UI System Complete | 2026-07-13 | Epic 4 done; all UI components functional and tested |
-| M5: Integration Complete | 2026-07-20 | All integration tests passing, documentation complete |
+| Milestone | Date | Deliverables | Status |
+|-----------|------|--------------|--------|
+| M1: Foundation Complete | 2026-06-12 | Epic 0, Epic 1 done; all critical fixes applied | ✅ **COMPLETED** |
+| M2: Graphics Complete | 2026-06-22 | Epic 2 done; canvas fully functional and tested | pending |
+| M3: Viewport Complete | 2026-06-29 | Epic 3 done; viewport fully functional and tested | pending |
+| M4: UI System Complete | 2026-07-13 | Epic 4 done; all UI components functional and tested | pending |
+| M5: Integration Complete | 2026-07-20 | All integration tests passing, documentation complete | pending |
 
 ---
 
@@ -394,5 +402,5 @@ Epic 1 (Core Type System)
 ---
 
 *Document Created: 2026-06-08*  
-*Last Updated: 2026-06-08*  
-*Status: Planning Phase Complete*
+*Last Updated: 2026-06-12*  
+*Status: Epic 1 Complete - Foundation Phase Done*

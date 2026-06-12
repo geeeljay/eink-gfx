@@ -28,23 +28,23 @@ All type divergenes have been resolved:
 
 ## 2. Missing Architecture Components (plan.md)
 
-The current implementation lacks the complete pipeline architecture described in plan.md:
+The current implementation has partial pipeline architecture from plan.md:
 
-### 2.1 Missing Core Components
+### 2.1 Core Components Status
 
 | Component | plan.md Requirement | Current Status | Severity |
 |-----------|---------------------|----------------|----------|
 | **Static Data Source** | Pointers to raw, un-allocated event data strings | Not implemented | **High** |
-| **UIScreen Context** | Linear structural layout and positioning pass | Not implemented | **High** |
+| **UIScreen Context** | Linear structural layout and positioning pass | **Types defined in src/core/types.h** - UIElement and UIScreen structs created | **Medium** |
 | **Viewport Camera** | Transforms coordinates, handles native rotation | Partial (viewport.c exists but lacks rotation transform logic in draw operations) | **High** |
-| **Canvas VRAM** | Flat, fixed-size physical pixel layout in RAM | Partial (canvas.c exists but needs integration) | **Medium** |
-| **UIElement** | Polymorphic element with DrawFunc | Not implemented | **High** |
+| **Canvas VRAM** | Flat, fixed-size physical pixel layout in RAM | **Implemented in canvas.c** with unsigned char* buffer | **Low** |
+| **UIElement** | Polymorphic element with DrawFunc | **Implemented in src/core/types.h** with DrawFunc typedef | **Low** |
 | **Layout Engine** | Pass 1: Structural geometry calculation | Not implemented | **High** |
 | **Rendering Pipeline** | Pass 2: Visibility culling and drawing | Not implemented | **High** |
 | **Scroll Controller** | `ui_screen_scroll()` with clamping | Not implemented | **Medium** |
 | **Factory Functions** | `ui_factory_create_title/pill/text()` | Not implemented | **Medium** |
 
-**Decision Needed:** Implement the full pipeline architecture or adapt plan.md to match current simpler approach.
+**Status:** Epic 1 (Core Type System) is complete. Remaining components (Layout Engine, Rendering Pipeline, etc.) are part of Epic 4 (UI System) per kanban.md.
 
 ---
 
@@ -178,12 +178,11 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - None currently
 
 **High Priority (Should Fix):**
-1. Missing architecture components from plan.md
-2. Incomplete test coverage
-3. Missing compiler flags
+1. Missing architecture components from plan.md (Layout Engine, Rendering Pipeline, Scroll Controller, Factory Functions)
+2. Incomplete test coverage (canvas, viewport need more tests)
 
 **Medium Priority (Nice to Fix):**
-1. Orientation enum naming consistency
+1. Orientation enum naming consistency (DIVERGENCE: Keeping class-specific enums per user decision)
 2. Header organization (empty einkgfx.h/c files)
 
 **Low Priority:**
@@ -195,8 +194,11 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - ✅ Global data in headers
 - ✅ Braces on conditionals (confirmed compliant)
 - ✅ Type system non-compliance (explicit width types applied)
+- ✅ Epic 1: Core Type System (UIElement, UIScreen, DrawFunc, constants)
 
 ---
 
-*Last Updated: 2026-06-08*
+*Last Updated: 2026-06-12*
 *Review and update this document as decisions are made on each divergence.*
+
+*Epic 1 (Core Type System) completed on 2026-06-12 - see kanban.md for details*
