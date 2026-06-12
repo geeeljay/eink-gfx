@@ -25,7 +25,12 @@ PC_FILE         = $(BUILD_DIR)/$(LIB_NAME).pc
 SRCS = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(SRC_DIR)/*/*.c)
 OBJS = $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/$(SRC_DIR)/%.o, $(SRCS))
 
-.PHONY: all clean install uninstall test
+# Demo/sample targets
+EXAMPLES_DIR = examples
+DEMO_SRC = $(wildcard $(EXAMPLES_DIR)/*.c)
+DEMO_BIN = $(patsubst $(EXAMPLES_DIR)/%.c, $(BUILD_DIR)/$(EXAMPLES_DIR)/%, $(DEMO_SRC))
+
+.PHONY: all clean install uninstall test demo
 
 # Default target builds libraries and generating the pkg-config file
 all: $(STATIC_LIB) $(BUILD_DIR)/$(SHARED_LIB_REAL) $(PC_FILE)
@@ -57,6 +62,13 @@ $(PC_FILE):
 	@echo 'Version: $(VERSION)' >> $@
 	@echo 'Libs: -L$${libdir} -l$(LIB_NAME)' >> $@
 	@echo 'Cflags: -I$${includedir}' >> $@
+
+# Build Demo Executable
+demo: $(DEMO_BIN)
+
+$(DEMO_BIN): $(BUILD_DIR)/$(EXAMPLES_DIR)/%: $(EXAMPLES_DIR)/%.c $(STATIC_LIB)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -I$(SRC_DIR) $< $(STATIC_LIB) -o $@ -lm
 
 # Pattern rule for object files
 $(BUILD_DIR)/$(SRC_DIR)/%.o: $(SRC_DIR)/%.c
