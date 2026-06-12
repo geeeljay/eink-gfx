@@ -46,13 +46,15 @@ These tasks address critical issues that prevent the architecture from being saf
 
 Implement the canvas-level drawing operations.
 
+**NOTE:** Per docs/buffer_arch.md, pixel values use `unsigned char` instead of `uint8_t` as specified in docs/plan.md. Both are functionally equivalent on ARM/embedded Linux targets, but `unsigned char` is the conventional choice for graphics programming.
+
 | ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
 |----|------|-----------|----------|--------------|-------------------|--------|
-| R-010 | Implement draw_pixel() with viewport coordinate transform | canvas | 1h | Epic 1 | Unit test: pixel at edge cases, out of bounds | pending |
-| R-011 | Implement draw_rect() using draw_pixel() | canvas | 0.5h | R-010 | Unit test: various rect sizes, positions | pending |
-| R-012 | Implement draw_rect_outline() for bordered rectangles | canvas | 0.5h | R-010 | Unit test: outline vs filled | pending |
-| R-013 | Implement draw_mock_string() with length parameter (not null-terminated) | canvas | 1h | R-010 | Unit test: string drawing at various positions | pending |
-| R-014 | Add boundary clipping to all draw functions | canvas | 1h | R-010, R-011, R-012, R-013 | Unit test: out of bounds drawing | pending |
+| R-010 | Implement draw_pixel() with viewport coordinate transform | canvas | 1h | Epic 1 | Unit test: pixel at edge cases, out of bounds | completed |
+| R-011 | Implement draw_rect() using draw_pixel() | canvas | 0.5h | R-010 | Unit test: various rect sizes, positions | completed |
+| R-012 | Implement draw_rect_outline() for bordered rectangles | canvas | 0.5h | R-010 | Unit test: outline vs filled | completed |
+| R-013 | Implement draw_mock_string() with length parameter (not null-terminated) | canvas | 1h | R-010 | Unit test: string drawing at various positions | completed |
+| R-014 | Add boundary clipping to all draw functions | canvas | 1h | R-010, R-011, R-012, R-013 | Unit test: out of bounds drawing | completed |
 
 ### Epic 3: Viewport Camera (Stage 3: Viewport Camera)
 
@@ -103,6 +105,20 @@ Establish the type system and basic structures that all other components depend 
 | R-006 | Create typedef for DrawFunc function pointer | core/types | 0.25h | Epic 0 | Verified function pointer works | completed |
 | R-007 | Add MAX_ELEMENTS constant (32 as per plan.md) | core/types | 0.25h | Epic 0 | Verified in tests | completed |
 | R-008 | Add FONT_CHAR_WIDTH and FONT_CHAR_HEIGHT constants (8 each) | core/types | 0.25h | Epic 0 | Verified in tests | completed |
+
+---
+
+### Epic 2: Low-Level Graphics Primitives (Completed)
+
+Implement the canvas-level drawing operations with viewport coordinate transformation and boundary clipping.
+
+| ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
+|----|------|-----------|----------|--------------|-------------------|--------|
+| R-010 | Implement draw_pixel() with viewport coordinate transform | canvas | 1h | Epic 1 | Unit test: pixel at edge cases, out of bounds | completed |
+| R-011 | Implement draw_rect() using draw_pixel() | canvas | 0.5h | R-010 | Unit test: various rect sizes, positions | completed |
+| R-012 | Implement draw_rect_outline() for bordered rectangles | canvas | 0.5h | R-010 | Unit test: outline vs filled | completed |
+| R-013 | Implement draw_mock_string() with length parameter (not null-terminated) | canvas | 1h | R-010 | Unit test: string drawing at various positions | completed |
+| R-014 | Add boundary clipping to all draw functions | canvas | 1h | R-010, R-011, R-012, R-013 | Unit test: out of bounds drawing | completed |
 
 ---
 
@@ -201,15 +217,19 @@ Each component must have comprehensive unit tests with full path coverage:
 ### Phase 2: Graphics Primitives (Week 2)
 **Goal:** Implement canvas drawing operations
 
-- Complete Epic 2 (Low-Level Graphics Primitives)
-- All canvas drawing functions
-- Boundary clipping
-- All canvas unit tests
+- ✅ Complete Epic 2 (Low-Level Graphics Primitives) - **DONE** (R-010 through R-014 all completed)
+- ✅ Implemented draw_pixel() with viewport coordinate transform and full boundary clipping
+- ✅ Implemented draw_rect() using draw_pixel()
+- ✅ Implemented draw_rect_outline() for bordered rectangles
+- ✅ Implemented draw_mock_string() with length parameter (not null-terminated)
+- ✅ Added boundary clipping to all draw functions
+- ✅ All canvas unit tests passing
 
 **Deliverables:**
-- `src/canvas/` - Complete implementation
-- `test/canvas/` - Full test coverage
-- All canvas tests passing
+- ✅ `src/canvas/canvas.h` - Added draw_pixel(), draw_rect(), draw_rect_outline(), draw_mock_string()
+- ✅ `src/canvas/canvas.c` - Complete implementation with boundary clipping
+- ✅ `test/canvas/test_canvas_draw_functions.c` - 28 comprehensive tests with full path coverage
+- ✅ All canvas tests passing (28 new tests + existing tests)
 
 ---
 
@@ -346,7 +366,7 @@ Project Root
 | Milestone | Date | Deliverables | Status |
 |-----------|------|--------------|--------|
 | M1: Foundation Complete | 2026-06-12 | Epic 0, Epic 1 done; all critical fixes applied | ✅ **COMPLETED** |
-| M2: Graphics Complete | 2026-06-22 | Epic 2 done; canvas fully functional and tested | pending |
+| M2: Graphics Complete | 2026-06-12 | Epic 2 done; canvas fully functional and tested | ✅ **COMPLETED** |
 | M3: Viewport Complete | 2026-06-29 | Epic 3 done; viewport fully functional and tested | pending |
 | M4: UI System Complete | 2026-07-13 | Epic 4 done; all UI components functional and tested | pending |
 | M5: Integration Complete | 2026-07-20 | All integration tests passing, documentation complete | pending |

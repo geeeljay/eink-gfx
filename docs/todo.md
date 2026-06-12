@@ -37,14 +37,14 @@ The current implementation has partial pipeline architecture from plan.md:
 | **Static Data Source** | Pointers to raw, un-allocated event data strings | Not implemented | **High** |
 | **UIScreen Context** | Linear structural layout and positioning pass | **Types defined in src/core/types.h** - UIElement and UIScreen structs created | **Medium** |
 | **Viewport Camera** | Transforms coordinates, handles native rotation | Partial (viewport.c exists but lacks rotation transform logic in draw operations) | **High** |
-| **Canvas VRAM** | Flat, fixed-size physical pixel layout in RAM | **Implemented in canvas.c** with unsigned char* buffer | **Low** |
+| **Canvas VRAM** | Flat, fixed-size physical pixel layout in RAM | **Implemented in canvas.c** with unsigned char* buffer, draw_pixel(), draw_rect(), draw_rect_outline(), draw_mock_string() | **Low** |
 | **UIElement** | Polymorphic element with DrawFunc | **Implemented in src/core/types.h** with DrawFunc typedef | **Low** |
 | **Layout Engine** | Pass 1: Structural geometry calculation | Not implemented | **High** |
 | **Rendering Pipeline** | Pass 2: Visibility culling and drawing | Not implemented | **High** |
 | **Scroll Controller** | `ui_screen_scroll()` with clamping | Not implemented | **Medium** |
 | **Factory Functions** | `ui_factory_create_title/pill/text()` | Not implemented | **Medium** |
 
-**Status:** Epic 1 (Core Type System) is complete. Remaining components (Layout Engine, Rendering Pipeline, etc.) are part of Epic 4 (UI System) per kanban.md.
+**Status:** Epic 1 (Core Type System) and Epic 2 (Low-Level Graphics Primitives) are complete. Remaining components (Layout Engine, Rendering Pipeline, etc.) are part of Epic 3 (Viewport Camera) and Epic 4 (UI System) per kanban.md.
 
 ---
 
@@ -179,7 +179,7 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 
 **High Priority (Should Fix):**
 1. Missing architecture components from plan.md (Layout Engine, Rendering Pipeline, Scroll Controller, Factory Functions)
-2. Incomplete test coverage (canvas, viewport need more tests)
+2. Incomplete test coverage (viewport needs more tests for coordinate transformation)
 
 **Medium Priority (Nice to Fix):**
 1. Orientation enum naming consistency (DIVERGENCE: Keeping class-specific enums per user decision)
@@ -195,6 +195,7 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - ✅ Braces on conditionals (confirmed compliant)
 - ✅ Type system non-compliance (explicit width types applied)
 - ✅ Epic 1: Core Type System (UIElement, UIScreen, DrawFunc, constants)
+- ✅ Epic 2: Low-Level Graphics Primitives (draw_pixel, draw_rect, draw_rect_outline, draw_mock_string, boundary clipping)
 
 ---
 
@@ -202,3 +203,4 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 *Review and update this document as decisions are made on each divergence.*
 
 *Epic 1 (Core Type System) completed on 2026-06-12 - see kanban.md for details*
+*Epic 2 (Low-Level Graphics Primitives) completed on 2026-06-12 - see kanban.md for details

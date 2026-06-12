@@ -2,6 +2,7 @@
 #include <string.h>
 #include "canvas/canvas.h"
 #include "viewport/viewport.h"
+#include "core/types.h"
 
 
 static const char* canvas_orientation_str[] = {
@@ -95,7 +96,97 @@ void canvas_clear(Canvas *c, unsigned char color) {
     c->dirty = false;
 }
 
+/* =========================================================================
+ * Low-Level Graphics Primitives (Epic 2 - R-010 through R-014)
+ * =========================================================================
+ */
+
+void draw_pixel(Canvas *c, const Viewport *v, int x, int y, unsigned char value) {
+    if (NULL == c || NULL == c->buf || NULL == v) {
+        return;
+    }
+
+    int tx = x;
+    int ty = y;
+
+    // Handle Viewport Hardware Rotation natively at the pixel boundary
+    if (v->orientation == VIEWPORT_LANDSCAPE) {
+        tx = (int)v->height - 1 - y;
+        ty = x;
+    }
+
+    // Add physical screen positioning coordinates
+    tx += (int)v->x;
+    ty += (int)v->y;
+
+    // Full boundary clipping: check both lower and upper bounds
+    if (tx >= 0 && tx < (int)c->width && ty >= 0 && ty < (int)c->height) {
+        c->buf[ty * (int)c->width + tx] = value;
+        c->dirty = true;
+    }
+}
+
+void draw_rect(Canvas *c, const Viewport *v, int x, int y, int w, int h, unsigned char value) {
+    if (NULL == c || NULL == c->buf || NULL == v) {
+        return;
+    }
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+
+    for (int sy = 0; sy < h; sy++) {
+        for (int sx = 0; sx < w; sx++) {
+            draw_pixel(c, v, x + sx, y + sy, value);
+        }
+    }
+}
+
+void draw_rect_outline(Canvas *c, const Viewport *v, int x, int y, int w, int h, unsigned char value) {
+    if (NULL == c || NULL == c->buf || NULL == v) {
+        return;
+    }
+    if (w <= 0 || h <= 0) {
+        return;
+    }
+
+    // Draw top and bottom edges
+    for (int sx = 0; sx < w; sx++) {
+        draw_pixel(c, v, x + sx, y, value);
+        draw_pixel(c, v, x + sx, y + h - 1, value);
+    }
+
+    // Draw left and right edges (skip corners already drawn above)
+    for (int sy = 1; sy < h - 1; sy++) {
+        draw_pixel(c, v, x, y + sy, value);
+        draw_pixel(c, v, x + w - 1, y + sy, value);
+    }
+}
+
+void draw_mock_string(Canvas *c, const Viewport *v, const char *str, int x, int y, int len) {
+    if (NULL == c || NULL == c->buf || NULL == v || NULL == str) {
+        return;
+    }
+    if (len <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < len; i++) {
+        // Draw each character as a filled rectangle
+        // Using FONT_CHAR_WIDTH - 1 and FONT_CHAR_HEIGHT - 1 to leave spacing
+        draw_rect(c, v, x + (i * FONT_CHAR_WIDTH), y, FONT_CHAR_WIDTH - 1, FONT_CHAR_HEIGHT - 1, 200);
+    }
+}
+
+/* =========================================================================
+ * Legacy Function (backward compatibility)
+ * =========================================================================
+ */
+
 void canvas_set_pixel(Canvas *c, Viewport *v, uint32_t x, uint32_t y, unsigned char value) {
+    if (NULL == c || NULL == c->buf || NULL == v) {
+        return;
+    }
+
     uint32_t tx = x;
     uint32_t ty = y;
 
@@ -109,9 +200,10 @@ void canvas_set_pixel(Canvas *c, Viewport *v, uint32_t x, uint32_t y, unsigned c
     tx += v->x;
     ty += v->y;
 
-    // Hard boundary clipping safety checks
+    // Full boundary clipping: check both lower and upper bounds
     if (tx < c->width && ty < c->height) {
         c->buf[ty * c->width + tx] = value;
+        c->dirty = true;
     }
 }
 
