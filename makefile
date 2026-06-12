@@ -30,7 +30,7 @@ EXAMPLES_DIR = examples
 DEMO_SRC = $(wildcard $(EXAMPLES_DIR)/*.c)
 DEMO_BIN = $(patsubst $(EXAMPLES_DIR)/%.c, $(BUILD_DIR)/$(EXAMPLES_DIR)/%, $(DEMO_SRC))
 
-.PHONY: all clean install uninstall test demo
+.PHONY: all clean install uninstall test demo coverage run-tests
 
 # Default target builds libraries and generating the pkg-config file
 all: $(STATIC_LIB) $(BUILD_DIR)/$(SHARED_LIB_REAL) $(PC_FILE)
@@ -77,6 +77,28 @@ $(BUILD_DIR)/$(SRC_DIR)/%.o: $(SRC_DIR)/%.c
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+# Coverage target
+.PHONY: coverage
+coverage:
+	@echo "Building with coverage flags..."
+	$(MAKE) clean
+	$(MAKE) CFLAGS="$(CFLAGS) --coverage" LDFLAGS="--coverage" all test
+	@echo "Generating coverage report..."
+	lcov --capture --directory . --output-file coverage.info
+	lcov --remove coverage.info '/usr/*' '*/test/*' --output-file coverage.info.clean
+	genhtml coverage.info.clean --output-directory coverage_report
+	@echo "Coverage report generated in coverage_report/index.html"
+
+# Run all tests
+run-tests: test
+	@echo "Running all tests..."
+	@for runner in $(TEST_RUNNERS); do \
+		test_name=$$(echo $$runner | sed 's/^run-//'); \
+		echo "Running $$test_name..."; \
+		./build/test/$$test_name || exit 1; \
+	done
+	@echo "All tests passed!"
 
 # --- On-Demand Testing Framework ---
 ifneq ($(filter test% run-%,$(MAKECMDGOALS)),)

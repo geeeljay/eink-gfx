@@ -1,1 +1,8 @@
 build
+*.gch
+*.pgm
+coverage.info
+coverage.info.clean
+coverage_report/
+output.pgm
+.agent/

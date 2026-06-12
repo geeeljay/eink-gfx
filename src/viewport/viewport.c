@@ -46,7 +46,11 @@ char* viewport_orientation_to_str(ViewportOrientation o) {
         "portrait"
     };
 
-    return viewport_orientation_str[o];
+    /* Validate enum range to prevent array overflow */
+    if (o >= VIEWPORT_LANDSCAPE && o <= VIEWPORT_PORTRAIT) {
+        return viewport_orientation_str[o];
+    }
+    return "unknown";
 }
 
 void viewport_destroy(Viewport **v) {

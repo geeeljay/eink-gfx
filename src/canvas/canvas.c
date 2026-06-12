@@ -85,6 +85,9 @@ CanvasOrientation canvas_get_orientation(
 }
 
 const char* canvas_get_orientation_str(const Canvas *c) {
+    if (NULL == c) {
+        return NULL;
+    }
     return canvas_orientation_str[c->orientation];
 }
 
