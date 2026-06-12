@@ -34,7 +34,7 @@ The current implementation has partial pipeline architecture from plan.md:
 
 | Component | plan.md Requirement | Current Status | Severity |
 |-----------|---------------------|----------------|----------|
-| **Static Data Source** | Pointers to raw, un-allocated event data strings | Not implemented | **High** |
+| **Static Data Source** | Pointers to raw, un-allocated event data strings | **Implemented in src/data/data_source.h/c** - StaticDataSource, StaticDataEntry structs with init/add/get functions | **Low** |
 | **UIScreen Context** | Linear structural layout and positioning pass | **Fully implemented in src/ui/** - UIElement, UIScreen structs, calculate_screen_layout(), render_screen() | **Low** |
 | **Viewport Camera** | Transforms coordinates, handles native rotation | **Implemented** with orientation getters/setters, coordinate transformation in draw_pixel() | **Low** |
 | **Canvas VRAM** | Flat, fixed-size physical pixel layout in RAM | **Implemented in canvas.c** with unsigned char* buffer, draw_pixel(), draw_rect(), draw_rect_outline(), draw_mock_string() | **Low** |
@@ -178,11 +178,11 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - None currently
 
 **High Priority (Should Fix):**
-1. Missing architecture components from plan.md (Layout Engine, Rendering Pipeline, Scroll Controller, Factory Functions)
+- None currently
 
 **Medium Priority (Nice to Fix):**
 1. Orientation enum naming consistency (DIVERGENCE: Keeping class-specific enums per user decision)
-2. Header organization (empty einkgfx.h/c files)
+2. Header organization (einkgfx.h/c files now populated)
 
 **Low Priority:**
 - None currently
@@ -197,6 +197,7 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 - ✅ Epic 2: Low-Level Graphics Primitives (draw_pixel, draw_rect, draw_rect_outline, draw_mock_string, boundary clipping)
 - ✅ Epic 3: Viewport Camera (coordinate transformation, rotation handling, boundary clipping, orientation getters/setters)
 - ✅ Epic 4: UI System (draw_title_element, draw_pill_element, draw_text_element, calculate_screen_layout, render_screen, ui_screen_scroll, factory functions)
+- ✅ Epic 5: Integration and Polish (Static Data Source, integration tests, demo program, master header)
 
 ---
 
@@ -205,4 +206,6 @@ No issues found. Code is compliant with style.md requirement for mandatory brace
 
 *Epic 1 (Core Type System) completed on 2026-06-12 - see kanban.md for details*
 *Epic 2 (Low-Level Graphics Primitives) completed on 2026-06-12 - see kanban.md for details*
-*Epic 3 (Viewport Camera) completed on 2026-06-12 - see kanban.md for details
+*Epic 3 (Viewport Camera) completed on 2026-06-12 - see kanban.md for details*
+*Epic 4 (UI System) completed on 2026-06-12 - see kanban.md for details*
+*Epic 5 (Integration and Polish) completed on 2026-06-12 - see kanban.md for details
