@@ -56,3 +56,16 @@ void viewport_destroy(Viewport **v) {
     }
 }
 
+ViewportOrientation viewport_get_orientation(const Viewport *v) {
+    if (NULL == v) {
+        return VIEWPORT_PORTRAIT;
+    }
+    return v->orientation;
+}
+
+void viewport_set_orientation(Viewport *v, ViewportOrientation orientation) {
+    if (NULL != v) {
+        v->orientation = orientation;
+    }
+}
+

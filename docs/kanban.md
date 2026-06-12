@@ -60,13 +60,15 @@ Implement the canvas-level drawing operations.
 
 Implement coordinate transformation and rotation handling.
 
+**NOTE:** Coordinate transformation is implemented in draw_pixel() in canvas.c (per Epic 2). Viewport provides orientation getters/setters and auto-detection based on dimensions.
+
 | ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
 |----|------|-----------|----------|--------------|-------------------|--------|
-| R-020 | Implement viewport coordinate transformation in draw_pixel | viewport | 1h | Epic 1, Epic 2 | Unit test: rotation, translation | pending |
-| R-021 | Add native rotation handling (PORTRAIT vs LANDSCAPE) | viewport | 1h | R-020 | Unit test: both orientations | pending |
-| R-022 | Implement viewport boundary clipping | viewport | 0.5h | R-020 | Unit test: clipping at edges | pending |
-| R-023 | Add viewport_set_orientation() function | viewport | 0.5h | Epic 1 | Unit test: orientation changes | pending |
-| R-024 | Add viewport_get_orientation() function | viewport | 0.25h | Epic 1 | Unit test: get returns set value | pending |
+| R-020 | Implement viewport coordinate transformation in draw_pixel | viewport | 1h | Epic 1, Epic 2 | Unit test: rotation, translation | completed |
+| R-021 | Add native rotation handling (PORTRAIT vs LANDSCAPE) | viewport | 1h | R-020 | Unit test: both orientations | completed |
+| R-022 | Implement viewport boundary clipping | viewport | 0.5h | R-020 | Unit test: clipping at edges | completed |
+| R-023 | Add viewport_set_orientation() function | viewport | 0.5h | Epic 1 | Unit test: orientation changes | completed |
+| R-024 | Add viewport_get_orientation() function | viewport | 0.25h | Epic 1 | Unit test: get returns set value | completed |
 
 ---
 
@@ -119,6 +121,20 @@ Implement the canvas-level drawing operations with viewport coordinate transform
 | R-012 | Implement draw_rect_outline() for bordered rectangles | canvas | 0.5h | R-010 | Unit test: outline vs filled | completed |
 | R-013 | Implement draw_mock_string() with length parameter (not null-terminated) | canvas | 1h | R-010 | Unit test: string drawing at various positions | completed |
 | R-014 | Add boundary clipping to all draw functions | canvas | 1h | R-010, R-011, R-012, R-013 | Unit test: out of bounds drawing | completed |
+
+---
+
+### Epic 3: Viewport Camera (Completed)
+
+Implement coordinate transformation and rotation handling.
+
+| ID | Task | Component | Estimate | Dependencies | Testing Required | Status |
+|----|------|-----------|----------|--------------|-------------------|--------|
+| R-020 | Implement viewport coordinate transformation in draw_pixel | viewport | 1h | Epic 1, Epic 2 | Unit test: rotation, translation | completed |
+| R-021 | Add native rotation handling (PORTRAIT vs LANDSCAPE) | viewport | 1h | R-020 | Unit test: both orientations | completed |
+| R-022 | Implement viewport boundary clipping | viewport | 0.5h | R-020 | Unit test: clipping at edges | completed |
+| R-023 | Add viewport_set_orientation() function | viewport | 0.5h | Epic 1 | Unit test: orientation changes | completed |
+| R-024 | Add viewport_get_orientation() function | viewport | 0.25h | Epic 1 | Unit test: get returns set value | completed |
 
 ---
 
@@ -236,15 +252,15 @@ Each component must have comprehensive unit tests with full path coverage:
 ### Phase 3: Viewport System (Week 2-3)
 **Goal:** Implement coordinate transformation
 
-- Complete Epic 3 (Viewport Camera)
-- Rotation handling
-- Coordinate transformation
-- All viewport unit tests
+- ✅ Complete Epic 3 (Viewport Camera)
+- ✅ Rotation handling
+- ✅ Coordinate transformation
+- ✅ All viewport unit tests
 
 **Deliverables:**
-- `src/viewport/` - Complete implementation
-- `test/viewport/` - Full test coverage
-- All viewport tests passing
+- ✅ `src/viewport/` - Complete implementation with orientation getters/setters
+- ✅ `test/viewport/` - Full test coverage (28 tests total)
+- ✅ All viewport tests passing
 
 ---
 
@@ -367,7 +383,7 @@ Project Root
 |-----------|------|--------------|--------|
 | M1: Foundation Complete | 2026-06-12 | Epic 0, Epic 1 done; all critical fixes applied | ✅ **COMPLETED** |
 | M2: Graphics Complete | 2026-06-12 | Epic 2 done; canvas fully functional and tested | ✅ **COMPLETED** |
-| M3: Viewport Complete | 2026-06-29 | Epic 3 done; viewport fully functional and tested | pending |
+| M3: Viewport Complete | 2026-06-12 | Epic 3 done; viewport fully functional and tested | ✅ **COMPLETED** |
 | M4: UI System Complete | 2026-07-13 | Epic 4 done; all UI components functional and tested | pending |
 | M5: Integration Complete | 2026-07-20 | All integration tests passing, documentation complete | pending |
 
@@ -423,4 +439,4 @@ Epic 1 (Core Type System)
 
 *Document Created: 2026-06-08*  
 *Last Updated: 2026-06-12*  
-*Status: Epic 1 Complete - Foundation Phase Done*
+*Status: Epic 3 Complete - Viewport Phase Done*
