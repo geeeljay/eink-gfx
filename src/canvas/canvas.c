@@ -43,9 +43,11 @@ unsigned char* framebuf_create(
 
     unsigned char* framebuf
         = malloc(height * width * sizeof(unsigned char));
+
     if (NULL == framebuf) {
         return NULL;
     }
+
     return framebuf;
 
 }
@@ -63,7 +65,7 @@ Canvas* canvas_create(uint32_t width, uint32_t height) {
 
     unsigned char* framebuf
         = framebuf_create(width, height);
-        // = malloc(height * width * sizeof(unsigned char));
+
     if (NULL == framebuf) {
         free(self);
         return NULL;
