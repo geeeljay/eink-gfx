@@ -77,6 +77,13 @@ Canvas* canvas_create(uint32_t width, uint32_t height) {
 
 }
 
+void canvas_set_orientation(Canvas *c, CanvasOrientation orientation) {
+    if (NULL == c) {
+        return;
+    }
+    c->orientation = orientation;
+}
+
 CanvasOrientation canvas_get_orientation(
     const Canvas *c
 ) {
@@ -89,6 +96,10 @@ CanvasOrientation canvas_get_orientation(
 const char* canvas_get_orientation_str(const Canvas *c) {
     if (NULL == c) {
         return NULL;
+    }
+    /* Validate orientation enum range to prevent array overflow */
+    if (c->orientation < CANVAS_LANDSCAPE || c->orientation >= CANVAS_ORIENTATION_COUNT) {
+        return "unknown";
     }
     return canvas_orientation_str[c->orientation];
 }
@@ -205,7 +216,9 @@ void canvas_set_pixel(Canvas *c, Viewport *v, uint32_t x, uint32_t y, unsigned c
     tx += v->x;
     ty += v->y;
 
-    // Full boundary clipping: check both lower and upper bounds
+    // Full boundary clipping: check upper bounds only (uint32_t is always >= 0)
+    // Note: Since tx and ty are uint32_t, they cannot be negative, so we only
+    // check the upper bounds. This is safe because the parameters are unsigned.
     if (tx < c->width && ty < c->height) {
         c->buf[ty * c->width + tx] = value;
         c->dirty = true;

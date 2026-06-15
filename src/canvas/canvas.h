@@ -5,17 +5,29 @@
 #ifndef CANVAS_H
 #define CANVAS_H
 
+/**
+ * Canvas orientation modes.
+ * Defines how the canvas data is laid out in memory.
+ */
 typedef enum {
-    CANVAS_LANDSCAPE,
-    CANVAS_PORTRAIT
+    CANVAS_LANDSCAPE,    /**< Canvas is wider than tall */
+    CANVAS_PORTRAIT,     /**< Canvas is taller than wide */
+    CANVAS_ORIENTATION_COUNT /**< Number of valid orientation values */
 } CanvasOrientation;
 
+/**
+ * Canvas structure.
+ * 
+ * Represents a drawable area with a pixel buffer.
+ * The buffer is a 1D array of unsigned char values (0-255) representing pixel intensities.
+ * Pixels are stored in row-major order: row 0, row 1, ..., row height-1.
+ */
 typedef struct {
-    unsigned char *buf;
-    uint32_t width;
-    uint32_t height;
-    CanvasOrientation orientation;
-    bool dirty;
+    unsigned char *buf;      /**< Pixel buffer (row-major order) */
+    uint32_t width;           /**< Width in pixels */
+    uint32_t height;          /**< Height in pixels */
+    CanvasOrientation orientation; /**< Current orientation */
+    bool dirty;               /**< True if canvas has been modified since last clear */
 } Canvas;
 
 /* =========================================================================
@@ -23,11 +35,62 @@ typedef struct {
  * =========================================================================
  */
 
+/**
+ * Create a new canvas with the specified dimensions.
+ * 
+ * Allocates memory for both the Canvas struct and its pixel buffer.
+ * The buffer is initialized to zero (black).
+ * 
+ * @param width The width of the canvas in pixels (must be > 0)
+ * @param height The height of the canvas in pixels (must be > 0)
+ * @return Pointer to the created Canvas, or NULL on failure
+ */
 Canvas* canvas_create(uint32_t width, uint32_t height);
+
+/**
+ * Set the orientation of a canvas.
+ * 
+ * Changes how coordinate transformations are applied to the canvas.
+ * 
+ * @param c The canvas to modify (must not be NULL)
+ * @param orientation The new orientation
+ */
 void canvas_set_orientation(Canvas *c, CanvasOrientation orientation);
+
+/**
+ * Get the current orientation of a canvas.
+ * 
+ * @param c The canvas to query (can be NULL)
+ * @return The current orientation (CANVAS_PORTRAIT if c is NULL)
+ */
 CanvasOrientation canvas_get_orientation(const Canvas *c);
+
+/**
+ * Get a string representation of a canvas orientation.
+ * 
+ * @param c The canvas to query (can be NULL)
+ * @return String name of the orientation, or NULL if c is NULL, "unknown" if invalid
+ */
 const char* canvas_get_orientation_str(const Canvas *c);
+
+/**
+ * Clear the canvas to a single color.
+ * 
+ * Sets all pixels in the canvas buffer to the specified value.
+ * 
+ * @param c The canvas to clear (must not be NULL, must have valid buf)
+ * @param color The pixel value to set (0-255)
+ */
 void canvas_clear(Canvas *c, unsigned char color);
+
+/**
+ * Destroy a canvas and free its resources.
+ * 
+ * Frees both the pixel buffer and the Canvas struct itself.
+ * Sets the pointer to NULL after freeing to prevent dangling pointer issues.
+ * 
+ * @param c Pointer to the Canvas pointer to destroy (can be NULL)
+ */
 void canvas_destroy(Canvas **c);
 
 /* =========================================================================
