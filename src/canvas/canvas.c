@@ -5,12 +5,13 @@
 #include "core/types.h"
 
 
-static const char* canvas_orientation_str[] = {
+static const char *canvas_orientation_str[] = {
     "landscape",
     "portrait"
 };
 
-void canvas_init(
+void
+canvas_init(
     Canvas *c,
     unsigned char *buf,
     uint32_t width,
@@ -36,12 +37,12 @@ void canvas_init(
     c->dirty = false;
 
 }
-unsigned char* framebuf_create(
+unsigned char *framebuf_create(
     uint32_t width,
     uint32_t height
 ) {
 
-    unsigned char* framebuf
+    unsigned char *framebuf
         = malloc(height * width * sizeof(unsigned char));
 
     if (NULL == framebuf) {
@@ -52,13 +53,13 @@ unsigned char* framebuf_create(
 
 }
 
-Canvas* canvas_create(uint32_t width, uint32_t height) {
+Canvas *canvas_create(uint32_t width, uint32_t height) {
 
     if (0 >= width || 0 >= height) {
         return NULL;
     }
 
-    Canvas* self = malloc(sizeof(Canvas));
+    Canvas *self = malloc(sizeof(Canvas));
     if(NULL == self) {
         return NULL;
     }
@@ -77,7 +78,10 @@ Canvas* canvas_create(uint32_t width, uint32_t height) {
 
 }
 
-void canvas_set_orientation(Canvas *c, CanvasOrientation orientation) {
+void canvas_set_orientation(
+      Canvas *c
+    , CanvasOrientation orientation
+) {
     if (NULL == c) {
         return;
     }
@@ -93,7 +97,9 @@ CanvasOrientation canvas_get_orientation(
     return c->orientation;
 }
 
-const char* canvas_get_orientation_str(const Canvas *c) {
+const char *canvas_get_orientation_str(
+    const Canvas *c
+) {
     if (NULL == c) {
         return NULL;
     }
@@ -104,7 +110,10 @@ const char* canvas_get_orientation_str(const Canvas *c) {
     return canvas_orientation_str[c->orientation];
 }
 
-void canvas_clear(Canvas *c, unsigned char color) {
+void canvas_clear(
+      Canvas *c
+    , unsigned char color
+) {
     if (NULL == c || NULL == c->buf) {
         return;
     }
@@ -117,7 +126,13 @@ void canvas_clear(Canvas *c, unsigned char color) {
  * =========================================================================
  */
 
-void draw_pixel(Canvas *c, const Viewport *v, int x, int y, unsigned char value) {
+void draw_pixel(
+      Canvas *c
+    , const Viewport *v
+    , int x
+    , int y
+    , unsigned char value
+) {
     if (NULL == c || NULL == c->buf || NULL == v) {
         return;
     }
@@ -142,7 +157,15 @@ void draw_pixel(Canvas *c, const Viewport *v, int x, int y, unsigned char value)
     }
 }
 
-void draw_rect(Canvas *c, const Viewport *v, int x, int y, int w, int h, unsigned char value) {
+void draw_rect(
+      Canvas *c
+    , const Viewport *v
+    , int x
+    , int y
+    , int w
+    , int h
+    , unsigned char value
+) {
     if (NULL == c || NULL == c->buf || NULL == v) {
         return;
     }
@@ -157,7 +180,15 @@ void draw_rect(Canvas *c, const Viewport *v, int x, int y, int w, int h, unsigne
     }
 }
 
-void draw_rect_outline(Canvas *c, const Viewport *v, int x, int y, int w, int h, unsigned char value) {
+void draw_rect_outline(
+      Canvas *c
+    , const Viewport *v
+    , int x
+    , int y
+    , int w
+    , int h
+    , unsigned char value
+) {
     if (NULL == c || NULL == c->buf || NULL == v) {
         return;
     }
@@ -178,7 +209,14 @@ void draw_rect_outline(Canvas *c, const Viewport *v, int x, int y, int w, int h,
     }
 }
 
-void draw_mock_string(Canvas *c, const Viewport *v, const char *str, int x, int y, int len) {
+void draw_mock_string(
+      Canvas *c
+    , const Viewport *v
+    , const char *str
+    , int x
+    , int y
+    , int len
+) {
     if (NULL == c || NULL == c->buf || NULL == v || NULL == str) {
         return;
     }
@@ -189,7 +227,15 @@ void draw_mock_string(Canvas *c, const Viewport *v, const char *str, int x, int 
     for (int i = 0; i < len; i++) {
         // Draw each character as a filled rectangle
         // Using FONT_CHAR_WIDTH - 1 and FONT_CHAR_HEIGHT - 1 to leave spacing
-        draw_rect(c, v, x + (i * FONT_CHAR_WIDTH), y, FONT_CHAR_WIDTH - 1, FONT_CHAR_HEIGHT - 1, 200);
+        draw_rect(
+            c,
+            v,
+            x + (i * FONT_CHAR_WIDTH),
+            y,
+            FONT_CHAR_WIDTH - 1,
+            FONT_CHAR_HEIGHT - 1,
+            200
+        );
     }
 }
 
@@ -198,7 +244,13 @@ void draw_mock_string(Canvas *c, const Viewport *v, const char *str, int x, int 
  * =========================================================================
  */
 
-void canvas_set_pixel(Canvas *c, Viewport *v, uint32_t x, uint32_t y, unsigned char value) {
+void canvas_set_pixel(
+      Canvas *c
+    , Viewport *v
+    , uint32_t x
+    , uint32_t y
+    , unsigned char value
+) {
     if (NULL == c || NULL == c->buf || NULL == v) {
         return;
     }
@@ -225,7 +277,9 @@ void canvas_set_pixel(Canvas *c, Viewport *v, uint32_t x, uint32_t y, unsigned c
     }
 }
 
-void canvas_destroy(Canvas** c) {
+void canvas_destroy(
+    Canvas **c
+) {
     if (NULL != c && NULL != *c) {
         if (NULL != (*c)->buf) {
             free((*c)->buf);

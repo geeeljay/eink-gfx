@@ -77,6 +77,10 @@ $(BUILD_DIR)/$(SRC_DIR)/%.o: $(SRC_DIR)/%.c
 
 clean:
 	rm -rf $(BUILD_DIR)
+	rm -rf coverage_report
+	rm -f coverage.info
+	rm -f coverage.info.clean
+	rm -f output.pgm
 
 # Coverage target
 .PHONY: coverage
@@ -143,16 +147,16 @@ install: all
 	install -d $(PREFIX)/lib
 	install -d $(PREFIX)/include
 	install -d $(PREFIX)/lib/pkgconfig
-	
+
 	# Install binaries & create system-level symlinks
 	install -m 644 $(STATIC_LIB) $(PREFIX)/lib/
 	install -m 755 $(BUILD_DIR)/$(SHARED_LIB_REAL) $(PREFIX)/lib/
 	ln -sf $(SHARED_LIB_REAL) $(PREFIX)/lib/$(SHARED_LIB_SO)
 	ln -sf $(SHARED_LIB_SO) $(PREFIX)/lib/$(SHARED_LIB_LINK)
-	
+
 	# Expose master public header file
 	install -m 644 $(SRC_DIR)/$(LIB_NAME).h $(PREFIX)/include/
-	
+
 	# NEW: Install the pkg-config file
 	install -m 644 $(PC_FILE) $(PREFIX)/lib/pkgconfig/
 
@@ -162,3 +166,56 @@ uninstall:
 	rm -f $(PREFIX)/lib/lib$(LIB_NAME).so*
 	rm -f $(PREFIX)/include/$(LIB_NAME).h
 	rm -f $(PREFIX)/lib/pkgconfig/$(LIB_NAME).pc
+
+# Static analysis with cppcheck
+.PHONY: check
+check:
+	@echo "Running static analysis with cppcheck..."
+	@if command -v cppcheck &>/dev/null; then \
+		cppcheck --enable=all --inconclusive \
+			--suppress=missingIncludeSystem \
+			--suppress=unusedFunction \
+			--suppress=unsignedLessThanZero \
+			--suppress=missingInclude \
+			--suppress=staticFunction \
+			--suppress=constParameterPointer \
+			--suppress=constParameter \
+			--suppress=constVariable \
+			--suppress=variableScope \
+			--suppress=arrayIndexThenCheck \
+			--suppress=knownConditionTrueFalse \
+			--suppress=unreadVariable \
+			--suppress=redundantPointerOp \
+			--suppress=oppositeInnerCondition \
+			--suppress=invalidPrintfArgType_sint \
+			--suppress=funcArgNamesDifferent \
+			--suppress=unmatchedSuppression \
+			--suppress=checkersReport \
+			-I src -I test src/ test/ examples/ 2>&1 | grep -v "Limiting analysis of branches\|Unmatched suppression\|Active checkers"; \
+	else \
+		echo "cppcheck not installed. Install with: sudo apt-get install cppcheck"; \
+		exit 1; \
+	fi
+
+# Code style check with clang-format
+.PHONY: format-check
+format-check:
+	@echo "Checking code style with clang-format..."
+	@if command -v clang-format &>/dev/null; then \
+		clang-format --dry-run --Werror src/**/*.c src/**/*.h test/**/*.c test/**/*.h; \
+	else \
+		echo "clang-format not installed. Install with: sudo apt-get install clang-format"; \
+		exit 1; \
+	fi
+
+# Apply code formatting
+.PHONY: format
+format:
+	@echo "Formatting code with clang-format..."
+	@if command -v clang-format &>/dev/null; then \
+		find src/ test/ examples/ -name '*.c' -o -name '*.h' | xargs clang-format -i; \
+		echo "Code formatted."; \
+	else \
+		echo "clang-format not installed. Install with: sudo apt-get install clang-format"; \
+		exit 1; \
+	fi

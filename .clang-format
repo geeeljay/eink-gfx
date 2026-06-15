@@ -1,0 +1,15 @@
+# clang-format configuration for eink-gfx-lib
+# Based on existing .editorconfig (4-space indentation)
+
+BasedOnStyle: GNU
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: false
+IndentCaseLabels: true
+ColumnLimit: 100
+# AlignAfterOpenBracket: Align
+AlignAfterOpenBracket: BlockIndent
+SortIncludes: true
+SpaceBeforeParens: ControlStatements
