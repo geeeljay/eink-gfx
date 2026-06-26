@@ -202,7 +202,7 @@ check:
 format-check:
 	@echo "Checking code style with clang-format..."
 	@if command -v clang-format &>/dev/null; then \
-		clang-format --dry-run --Werror src/**/*.c src/**/*.h test/**/*.c test/**/*.h; \
+		find src/ test/ examples/ \( -name '*.c' -o -name '*.h' \) -exec clang-format --dry-run --Werror {} +; \
 	else \
 		echo "clang-format not installed. Install with: sudo apt-get install clang-format"; \
 		exit 1; \
@@ -219,3 +219,21 @@ format:
 		echo "clang-format not installed. Install with: sudo apt-get install clang-format"; \
 		exit 1; \
 	fi
+
+# Generate API documentation with Doxygen
+.PHONY: doxygen
+doxygen:
+	@echo "Generating API documentation with Doxygen..."
+	@if command -v doxygen &>/dev/null; then \
+		doxygen Doxyfile; \
+		echo "Documentation generated in docs/doxygen/html/index.html"; \
+	else \
+		echo "Doxygen not installed. Install with: sudo apt-get install doxygen"; \
+		exit 1; \
+	fi
+
+# Build and run benchmarks
+.PHONY: benchmarks
+benchmarks:
+	@echo "Building and running benchmarks..."
+	@cd benchmarks && $(MAKE) run
